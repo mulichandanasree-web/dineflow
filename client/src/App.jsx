@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { io } from 'socket.io-client';
 import { QRCodeCanvas } from 'qrcode.react';
 import './App.css';
 
+const API = 'https://dineflow-server-svig.onrender.com/api';
 
-function App() {const API = 'https://dineflow-server-svig.onrender.com/api';
+function App() {
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('df_user') || 'null'));
   const [token, setToken] = useState(() => localStorage.getItem('df_token') || '');
   const [isReg, setIsReg] = useState(false);
@@ -18,14 +18,12 @@ function App() {const API = 'https://dineflow-server-svig.onrender.com/api';
     return savedUser.role === 'admin' ? 'users' : savedUser.role === 'owner' ? 'sales' : 'menu';
   });
 
-  // Admin states
   const [users, setUsers] = useState([]);
   const [cats, setCats] = useState([]);
   const [catName, setCatName] = useState('');
   const [sales, setSales] = useState(null);
   const [payLogs, setPayLogs] = useState([]);
 
-  // Owner states
   const [menu, setMenu] = useState([]);
   const [menuForm, setMenuForm] = useState({ name: '', category: '', price: '', image: '' });
   const [tables, setTables] = useState([]);
@@ -35,7 +33,6 @@ function App() {const API = 'https://dineflow-server-svig.onrender.com/api';
   const [inventory, setInventory] = useState([]);
   const [invForm, setInvForm] = useState({ itemName: '', quantity: '', unit: 'kg' });
 
-  // Customer states
   const [restId, setRestId] = useState(() => window.location.pathname.split('/')[2] || '');
   const [pubMenu, setPubMenu] = useState([]);
   const [cart, setCart] = useState([]);
@@ -46,16 +43,6 @@ function App() {const API = 'https://dineflow-server-svig.onrender.com/api';
   const [myRes, setMyRes] = useState([]);
 
   const headers = { headers: { Authorization: `Bearer ${token}` } };
-
-  useEffect(() => {
-    io('https://dineflow-server-svig.onrender.com');
-    socket.on('new-order', () => { if (user?.role === 'owner') loadOwner(); });
-    socket.on('order-status-updated', () => {
-      if (user?.role === 'owner') loadOwner();
-      if (user?.role === 'customer') loadCustomer();
-    });
-    return () => socket.disconnect();
-  }, [user]);
 
   useEffect(() => {
     if (!token || !user) return;
@@ -470,8 +457,7 @@ function App() {const API = 'https://dineflow-server-svig.onrender.com/api';
                 <div className="cart-box">
                   <h4>🛒 Cart</h4>
                   {cart.map((c, i) => <div key={i}>{c.name} x {c.quantity} — ₹{c.price * c.quantity}</div>)}
-                  <input type="
-                  number" placeholder="Table Number" value={tableNo} onChange={e => setTableNo(e.target.value)} />
+                  <input type="number" placeholder="Table Number" value={tableNo} onChange={e => setTableNo(e.target.value)} />
                   <input placeholder="Special Instructions" value={instr} onChange={e => setInstr(e.target.value)} />
                   <button className="ok" onClick={placeOrder}>Place Order to Kitchen</button>
                 </div>
@@ -480,8 +466,8 @@ function App() {const API = 'https://dineflow-server-svig.onrender.com/api';
           )}
 
           {tab === 'res' && (
-            <div className="card">
-              <h3>Book Table</h3>
+            <div cl
+            <h3>Book Table</h3>
               <form onSubmit={bookRes} className="inline-form">
                 <input placeholder="Restaurant ID" required value={resForm.restaurantId} onChange={e => setResForm({ ...resForm, restaurantId: e.target.value })} />
                 <input placeholder="Name" required value={resForm.customerName} onChange={e => setResForm({ ...resForm, customerName: e.target.value })} />
