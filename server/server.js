@@ -6,7 +6,11 @@ const { Server } = require('socket.io');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: ["https://dineflow-five-orcin.vercel.app", "http://localhost:5173"],
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
 app.use(express.json());
 
 // MongoDB కనెక్ట్ చేయడం
@@ -16,7 +20,11 @@ mongoose.connect(process.env.MONGO_URI)
 
 const server = http.createServer(app);
 const io = new Server(server, {
-  cors: { origin: '*' }
+  cors: {
+  origin: "https://dineflow-five-orcin.vercel.app",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+credentials: true
+}
 });
 
 // Socket.IO ని routes లోపల వాడటానికి app లో పెడుతున్నాం
