@@ -4,7 +4,7 @@ import { io } from 'socket.io-client';
 import { QRCodeCanvas } from 'qrcode.react';
 import './App.css';
 
-const API = 'http://localhost:5000/api';
+const API = 'https://dineflow-server-svig.onrender.com';
 
 function App() {
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('df_user') || 'null'));
