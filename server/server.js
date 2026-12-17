@@ -6,6 +6,7 @@ const { Server } = require('socket.io');
 require('dotenv').config();
 
 const app = express();
+
 app.use(cors({
   origin: ["https://dineflow-five-orcin.vercel.app", "http://localhost:5173"],
   methods: ["GET", "POST", "PUT", "DELETE"],
@@ -13,24 +14,23 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// MongoDB కనెక్ట్ చేయడం
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('✅ MongoDB Connected Successfully!'))
   .catch((err) => console.log('❌ MongoDB Error:', err.message));
 
 const server = http.createServer(app);
+
 const io = new Server(server, {
   cors: {
-  origin: "https://dineflow-five-orcin.vercel.app",
-  methods: ["GET", "POST", "PUT", "DELETE"],
-credentials: true
-}
+    origin: ["https://dineflow-five-orcin.vercel.app", "http://localhost:5173"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true
+  }
 });
 
-// Socket.IO ని routes లోపల వాడటానికి app లో పెడుతున్నాం
 app.set('io', io);
 
-// Step 5: అన్ని Routes ని ఇక్కడ కనెక్ట్ చేస్తున్నాం
+// Routes
 const authRoutes = require('./routes/auth');
 const adminRoutes = require('./routes/admin');
 const ownerRoutes = require('./routes/owner');
