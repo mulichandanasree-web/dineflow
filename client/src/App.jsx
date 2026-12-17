@@ -4,9 +4,8 @@ import { io } from 'socket.io-client';
 import { QRCodeCanvas } from 'qrcode.react';
 import './App.css';
 
-const API = 'https://dineflow-server-svig.onrender.com/api';
 
-function App() {
+function App() {const API = 'https://dineflow-server-svig.onrender.com/api';
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('df_user') || 'null'));
   const [token, setToken] = useState(() => localStorage.getItem('df_token') || '');
   const [isReg, setIsReg] = useState(false);
@@ -49,7 +48,7 @@ function App() {
   const headers = { headers: { Authorization: `Bearer ${token}` } };
 
   useEffect(() => {
-    const socket = io('http://localhost:5000');
+    io('https://dineflow-server-svig.onrender.com');
     socket.on('new-order', () => { if (user?.role === 'owner') loadOwner(); });
     socket.on('order-status-updated', () => {
       if (user?.role === 'owner') loadOwner();
