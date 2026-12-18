@@ -259,7 +259,6 @@ function App() {
         </div>
       </header>
 
-      {/* ADMIN */}
       {user.role === 'admin' && (
         <div className="container">
           <div className="tabs">
@@ -312,7 +311,6 @@ function App() {
         </div>
       )}
 
-      {/* OWNER */}
       {user.role === 'owner' && (
         <div className="container">
           <div className="rest-id-box">🏪 Restaurant ID: <code>{user.restaurantId}</code></div>
@@ -427,7 +425,6 @@ function App() {
         </div>
       )}
 
-      {/* CUSTOMER */}
       {user.role === 'customer' && (
         <div className="container">
           <div className="tabs">
@@ -466,8 +463,8 @@ function App() {
           )}
 
           {tab === 'res' && (
-            <div cl
-            <h3>Book Table</h3>
+            <div className="card">
+              <h3>Book Table</h3>
               <form onSubmit={bookRes} className="inline-form">
                 <input placeholder="Restaurant ID" required value={resForm.restaurantId} onChange={e => setResForm({ ...resForm, restaurantId: e.target.value })} />
                 <input placeholder="Name" required value={resForm.customerName} onChange={e => setResForm({ ...resForm, customerName: e.target.value })} />
