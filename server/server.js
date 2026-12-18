@@ -30,7 +30,6 @@ const io = new Server(server, {
 
 app.set('io', io);
 
-// Routes
 const authRoutes = require('./routes/auth');
 const adminRoutes = require('./routes/admin');
 const ownerRoutes = require('./routes/owner');
